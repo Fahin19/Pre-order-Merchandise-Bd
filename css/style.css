@@ -1,0 +1,358 @@
+/* ===== Variabel warna ===== */
+:root {
+  --green-900: #05382b;
+  --green-800: #0a4a38;
+  --green-700: #0d5c45;
+  --green-600: #11704f;
+  --cream: #dad3a5;
+  --yellow: #f6bd1f;
+  --amber: #7a5200;
+  --muted: #4d4a2e;
+  --ink: #0f1f1a;
+  --card: #f1f4f2;
+  --wa: #25d366;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Poppins', system-ui, sans-serif;
+  color: #1f2a24;
+  background: var(--cream);
+  background-attachment: fixed;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Lingkaran dekoratif di latar */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  z-index: -1;
+  pointer-events: none;
+}
+body::before {
+  width: 420px; height: 420px;
+  top: -140px; left: -160px;
+  background: rgba(255, 255, 255, .22);
+}
+body::after {
+  width: 380px; height: 380px;
+  bottom: -120px; right: -140px;
+  background: rgba(255, 255, 255, .18);
+}
+
+/* Kolom ala layar HP */
+.app-col { max-width: 520px; }
+
+/* ===== Navbar ===== */
+.topbar {
+  background: rgba(218, 211, 165, .92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(0, 0, 0, .12);
+}
+.brand-logo { width: 34px; height: 34px; border-radius: 50%; }
+.brand-title { font-size: .8rem; font-weight: 700; letter-spacing: .3px; }
+.brand-sub { font-size: .65rem; opacity: .8; }
+
+/* ===== Section umum ===== */
+.section { padding: 3.2rem 0; min-height: 80vh; display: flex; align-items: center; }
+.section > .container { width: 100%; }
+
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.show { opacity: 1; transform: none; }
+
+/* ===== Hero ===== */
+.hero { min-height: 92vh; }
+.hero-logo {
+  width: 110px; height: 110px;
+  border-radius: 50%;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .25);
+}
+.badge-po {
+  display: inline-block;
+  background: var(--yellow);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: .72rem;
+  padding: .35rem 1rem;
+  border-radius: 50rem;
+  letter-spacing: .4px;
+}
+.hero-title {
+  font-weight: 800;
+  font-size: clamp(2.3rem, 9vw, 3.1rem);
+  line-height: 1.1;
+  margin: 1.1rem 0;
+}
+.hero-sub { color: var(--muted); line-height: 1.7; }
+.pill-outline {
+  display: inline-block;
+  border: 1.5px solid rgba(31, 42, 36, .5);
+  background: rgba(255, 255, 255, .35);
+  border-radius: 50rem;
+  padding: .55rem 1.3rem;
+  font-weight: 500;
+  font-size: .88rem;
+  margin-top: .8rem;
+}
+.hint-yellow { color: var(--amber); font-size: .9rem; }
+
+/* ===== Judul section ===== */
+.section-title { font-weight: 700; font-size: 2rem; margin-bottom: .2rem; }
+.section-desc { color: var(--muted); margin-bottom: 1.4rem; }
+
+/* ===== Pilihan kaos ===== */
+.choice-card {
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 14px;
+  padding: .85rem 1.1rem;
+  margin-bottom: .8rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .15);
+}
+.choice-name { font-weight: 700; }
+.choice-note { font-size: .75rem; color: #6a756f; }
+.dots { display: flex; gap: .35rem; }
+.dot { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #c7cdc9; display: inline-block; }
+.dot-black { background: #14171a; border-color: #14171a; }
+.dot-white { background: #fff; }
+.dot-green { background: #14532d; border-color: #14532d; }
+
+.price-box {
+  background: rgba(255, 255, 255, .5);
+  border: 1px solid rgba(0, 0, 0, .15);
+  border-radius: 14px;
+  padding: .75rem 1rem;
+}
+.price-box small { display: block; font-size: .75rem; color: var(--muted); }
+.price-box strong { font-size: 1.35rem; color: var(--green-800); font-weight: 700; }
+
+.label-small { font-size: .85rem; color: var(--muted); }
+.size-chip {
+  background: #fff;
+  color: var(--ink);
+  font-weight: 700;
+  min-width: 52px;
+  text-align: center;
+  padding: .5rem .8rem;
+  border-radius: 10px;
+  font-size: .9rem;
+}
+.note-small { font-size: .78rem; color: var(--muted); }
+
+/* ===== Header langkah ===== */
+.step-head { display: flex; gap: 1rem; align-items: center; margin-bottom: 1.5rem; }
+.step-num {
+  flex: 0 0 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--yellow);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 1.5rem;
+  display: grid;
+  place-items: center;
+}
+.step-title { font-weight: 700; font-size: 1.7rem; line-height: 1.15; margin: 0; }
+.step-desc { color: var(--muted); margin: .25rem 0 0; font-size: .92rem; }
+
+/* Indikator langkah */
+.progress-text {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  font-size: .75rem;
+  color: var(--muted);
+  margin-top: 2rem;
+}
+.pg { display: inline-flex; gap: .35rem; }
+.pg i { width: 8px; height: 8px; border-radius: 50%; background: rgba(0, 0, 0, .22); display: block; }
+.pg i.on { width: 22px; border-radius: 6px; background: var(--yellow); }
+
+/* ===== Mockup chat WhatsApp ===== */
+.phone {
+  background: #0b1a15;
+  border: 6px solid #0b1a15;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .4);
+}
+.chat-header { background: #0b5a4a; padding: .7rem 1rem; }
+.chat-avatar { width: 32px; height: 32px; border-radius: 50%; background: #fff; }
+.chat-body {
+  background: #ece5dd;
+  padding: 1rem;
+  min-height: 330px;
+  display: flex;
+  flex-direction: column;
+  gap: .7rem;
+}
+.bubble {
+  max-width: 82%;
+  padding: .5rem .8rem;
+  border-radius: 10px;
+  font-size: .8rem;
+  color: #1c1c1c;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, .1);
+}
+.bubble-out { align-self: flex-end; background: #d9fdd3; }
+.bubble-in { align-self: flex-start; background: #fff; }
+.bubble-form { font-size: .72rem; line-height: 1.55; max-width: 92%; }
+
+/* ===== Kartu form ===== */
+.form-card {
+  background: #fff;
+  color: var(--ink);
+  border-radius: 20px;
+  padding: 1.2rem;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .3);
+}
+.f-label { font-size: .72rem; color: #6a756f; display: block; margin: .55rem 0 .2rem; }
+.f-input {
+  background: #f4f6f5;
+  border: 1.5px solid #d5dbd8;
+  border-radius: 8px;
+  padding: .45rem .7rem;
+  font-weight: 700;
+  font-size: .9rem;
+  min-height: 38px;
+}
+.form-note {
+  background: #fff5d6;
+  color: #8a5a00;
+  font-size: .75rem;
+  text-align: center;
+  border-radius: 8px;
+  padding: .45rem .6rem;
+  margin-top: 1rem;
+}
+
+/* ===== Kartu bank ===== */
+.bank-card {
+  color: #fff;
+  background: linear-gradient(135deg, #0a3d91 0%, #1a56c4 100%);
+  border-radius: 20px;
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .4);
+}
+.bank-card::after {
+  content: "";
+  position: absolute;
+  top: -50px; right: -50px;
+  width: 170px; height: 170px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .12);
+}
+.bank-card small { display: block; opacity: .85; margin-top: 1rem; }
+.bank-name { font-weight: 700; font-size: 1.1rem; }
+.bank-number { font-weight: 700; font-size: clamp(1.4rem, 6vw, 1.8rem); letter-spacing: .5px; }
+.bank-owner { font-weight: 700; font-size: 1rem; }
+
+.pill-yellow {
+  background: var(--yellow);
+  color: var(--ink);
+  font-weight: 700;
+  padding: .55rem 1.4rem;
+  border-radius: 50rem;
+}
+.pill-white {
+  background: #fff;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: .85rem;
+  padding: .5rem 1.1rem;
+  border-radius: 12px;
+  display: inline-block;
+}
+
+.mini-steps li { display: flex; align-items: center; gap: .8rem; margin-bottom: .8rem; font-size: .92rem; }
+.mini-steps span {
+  flex: 0 0 26px; height: 26px;
+  border-radius: 50%;
+  background: rgba(122, 82, 0, .15);
+  color: var(--amber);
+  font-size: .75rem; font-weight: 700;
+  display: grid; place-items: center;
+}
+
+/* ===== Struk ===== */
+.receipt {
+  background: #fff;
+  color: var(--ink);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .35);
+}
+.receipt-head { background: #12805c; color: #fff; padding: .8rem 1rem; }
+.receipt-logo { width: 40px; height: 40px; border-radius: 50%; background: #fff; }
+.receipt-body { padding: 1rem; }
+.id-box {
+  border: 1.5px solid #12805c;
+  background: #eaf8f1;
+  border-radius: 10px;
+  padding: .45rem .8rem;
+  margin-bottom: .8rem;
+}
+.id-box small { font-size: .6rem; font-weight: 700; color: #12805c; }
+.id-code { font-weight: 800; font-size: 1.35rem; color: #0d5c45; line-height: 1.1; }
+.id-qty { font-weight: 700; color: #12805c; font-size: .8rem; }
+.dashed { border: 0; border-top: 1.5px dashed #c3cbc7; opacity: 1; margin: .7rem 0; }
+.item-code { font-weight: 800; font-size: 1.2rem; color: #12805c; }
+.status-badge {
+  background: #fde7e7;
+  color: #c0392b;
+  font-weight: 700;
+  font-size: .72rem;
+  padding: .3rem 1rem;
+  border-radius: 6px;
+}
+
+/* ===== Kartu ambil kaos ===== */
+.take-card {
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 16px;
+  padding: 1rem 1.1rem;
+  margin-bottom: .9rem;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .15);
+}
+.take-icon {
+  flex: 0 0 52px; height: 52px;
+  border-radius: 50%;
+  background: #cfeede;
+  color: #12805c;
+  display: grid; place-items: center;
+}
+.take-title { font-weight: 700; font-size: 1.05rem; }
+.take-text { font-size: .8rem; color: #6a756f; }
+.foot-text { color: var(--muted); font-size: .85rem; }
+
+/* ===== Tombol WhatsApp ===== */
+.btn-wa {
+  background: var(--wa);
+  color: #fff;
+  font-weight: 700;
+  border-radius: 50rem;
+  padding: .8rem 2rem;
+  box-shadow: 0 8px 22px rgba(37, 211, 102, .35);
+}
+.btn-wa:hover { background: #1fb856; color: #fff; transform: translateY(-2px); }
+
+@media (min-width: 768px) {
+  .section { min-height: 70vh; }
+}
+
+.hero-edisi { color: var(--amber); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin: -.25rem 0 1rem; }
